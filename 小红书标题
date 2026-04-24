@@ -1,14 +1,15 @@
 import random
 
 
-# 基础爆款公式
+
+ 基础爆款公式
 formulas = {
     'A': lambda: f"{random.choice(['7天', '10天'])} {random.choice(['瘦10斤', '学会英语'])}，无需{random.choice(['节食', '熬夜'])}！",
     'B': lambda: f"{random.choice(['倒车入库难', '减肥难'])}？{random.choice(['3分钟', '5分钟'])}让你学会{random.choice(['倒车入库', '减肥'])}",
     'C': lambda: f"学会这{random.choice(['三点', '五点'])}，保证让你{random.choice(['升职', '加薪'])}"
 }
 
-# 情绪化万能句式
+ 情绪化万能句式
 emotional_sentences = {
     '我发现……': lambda: f"我发现{random.choice(['容易焦虑的人', '容易长胖的人'])}都有一个特质",
     '敢不敢……': lambda: f"敢不敢用{random.choice(['23天', '30天'])}刷完{random.choice(['PET核心词', '雅思词汇'])}？",
@@ -21,7 +22,7 @@ emotional_sentences = {
     '我是什么很……的人吗': lambda: f"我是什么很{random.choice(['笨', '懒'])}的人吗，{random.choice(['KET备考', '雅思备考'])}半年没过"
 }
 
-# 小红书8大爆款标题类型
+ 小红书8大爆款标题类型
 red_book_types = {
     '好奇型': lambda: f"{random.choice(['啊啊啊啊', '哇塞'])}所有{random.choice(['女生', '男生'])}都给我去看！",
     '数字型': lambda: f"{random.choice(['从150斤到90斤', '从零基础到流利说'])}，只用了{random.choice(['三个月', '半年'])}",
@@ -43,7 +44,7 @@ writing_methods = {
     '悬念法': lambda: f"没想到…{random.choice(['KET语法', '雅思听力'])}竟然这么简单"
 }
 
-# 通用爆款标题模板库
+ 通用爆款标题模板库
 template_library = [
     "咱就是说这套{0}可以封神了",
     "想想都可怕，{0}竟然{1}",
@@ -82,3 +83,18 @@ print(generate_title('情绪化万能句式'))
 print(generate_title('小红书8大爆款标题类型'))
 print(generate_title('六大写作方法'))
 print(generate_title('通用爆款标题模板库'))
+
+# 生成SKILL.md文件
+skill_content = """
+# SKILL.md（YAML格式）
+skill_name: 爆款标题生成器
+skill_description: 用于随机生成各类爆款标题的工具
+skill_version: 1.0.0
+skill_author: 你的名字
+"""
+
+ 保存为SKILL.md
+with open("SKILL.md", "w", encoding="utf-8") as f:
+    f.write(skill_content.strip())
+
+print("已生成SKILL.md文件！")
