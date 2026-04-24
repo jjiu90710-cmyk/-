@@ -1,0 +1,84 @@
+import random
+
+
+# 基础爆款公式
+formulas = {
+    'A': lambda: f"{random.choice(['7天', '10天'])} {random.choice(['瘦10斤', '学会英语'])}，无需{random.choice(['节食', '熬夜'])}！",
+    'B': lambda: f"{random.choice(['倒车入库难', '减肥难'])}？{random.choice(['3分钟', '5分钟'])}让你学会{random.choice(['倒车入库', '减肥'])}",
+    'C': lambda: f"学会这{random.choice(['三点', '五点'])}，保证让你{random.choice(['升职', '加薪'])}"
+}
+
+# 情绪化万能句式
+emotional_sentences = {
+    '我发现……': lambda: f"我发现{random.choice(['容易焦虑的人', '容易长胖的人'])}都有一个特质",
+    '敢不敢……': lambda: f"敢不敢用{random.choice(['23天', '30天'])}刷完{random.choice(['PET核心词', '雅思词汇'])}？",
+    '不懂就问……': lambda: f"不懂就问，{random.choice(['KET三色本', '雅思绿宝书'])}够用吗？",
+    '真心建议……': lambda: f"真心建议所有{random.choice(['KET家庭', '雅思备考者'])}：先收下这三本",
+    '我意识到……': lambda: f"我意识到，{random.choice(['KET口语', '雅思口语'])}背再多还是卡壳",
+    '后悔没早点……': lambda: f"后悔没早点用！{random.choice(['KET语法', '雅思写作'])}就靠这本",
+    '我超会……': lambda: f"我超会帮娃搞定{random.choice(['KET词汇', '雅思听力'])}",
+    '救命，我真的会……': lambda: f"救命！{random.choice(['KET阅读', '雅思阅读'])}终于能看懂了",
+    '我是什么很……的人吗': lambda: f"我是什么很{random.choice(['笨', '懒'])}的人吗，{random.choice(['KET备考', '雅思备考'])}半年没过"
+}
+
+# 小红书8大爆款标题类型
+red_book_types = {
+    '好奇型': lambda: f"{random.choice(['啊啊啊啊', '哇塞'])}所有{random.choice(['女生', '男生'])}都给我去看！",
+    '数字型': lambda: f"{random.choice(['从150斤到90斤', '从零基础到流利说'])}，只用了{random.choice(['三个月', '半年'])}",
+    '解决方案型': lambda: f"{random.choice(['图文创作效率低', '学习效率低'])}？{'+'.join(random.sample(['Kimi', 'canva', 'ChatGPT'], 2))}，让{random.choice(['图文创作效率', '学习效率'])}飞跃{random.choice(['300%', '500%'])}",
+    '情绪价值型': lambda: f"{random.choice(['30+女性找工作', '90后职场困境'])}为什么这么难",
+    '人群定位型': lambda: f"{random.choice(['15年新媒体运营', '10年健身教练'])}教你怎么{random.choice(['涨粉', '健身'])}",
+    '冲突反差型': lambda: f"{random.choice(['你不知道的吸烟', '你想不到的减肥'])}的三个好处",
+    '对比型': lambda: f"{random.choice(['那些网红穿搭', '明星减肥方法'])} VS {random.choice(['现实穿搭', '普通人减肥方法'])}",
+    '蹭热点型': lambda: f"跟着{random.choice(['黑神话悟空', '流浪地球2'])}旅游"
+}
+
+# 六大写作方法
+writing_methods = {
+    '数字法': lambda: f"{random.choice(['85%', '90%'])}的爆款笔记都在用数字",
+    '话题法': lambda: f"你觉得{random.choice(['KET难吗', '雅思难吗'])}？",
+    '陈述法': lambda: f"{random.choice(['KET语法', '雅思写作'])}光看不练等于白学",
+    '痛点法': lambda: f"{random.choice(['30岁宝妈', '职场新人'])}靠{random.choice(['写作', '副业'])}月入3万",
+    '定位法': lambda: f"{random.choice(['通勤党', '学生党'])}本命{random.choice(['包', '文具'])}！真的爱了",
+    '悬念法': lambda: f"没想到…{random.choice(['KET语法', '雅思听力'])}竟然这么简单"
+}
+
+# 通用爆款标题模板库
+template_library = [
+    "咱就是说这套{0}可以封神了",
+    "想想都可怕，{0}竟然{1}",
+    "逼自己{0}，你一定会{1}",
+    "请大数据把这篇推给{0}",
+    "靠谱有用{0}的省钱技巧",
+    "答应我一定要试试{0}",
+    "通勤党本命{0}！真的爱了",
+    "救命！{0}居然这么好用",
+    "不是吧？你{0}还要花钱？",
+    "原来{0}才是{1}神器！",
+    "从{0}到{1}，我只用了3步",
+    "学会这三点，保证让你{0}！",
+    "别让{0}毁了你的{1}！",
+    "这个{0}我能吹一辈子！"
+]
+
+
+def generate_title(type_):
+    if type_ == '基础爆款公式':
+        return formulas[random.choice(list(formulas.keys()))]()
+    elif type_ == '情绪化万能句式':
+        return emotional_sentences[random.choice(list(emotional_sentences.keys()))]()
+    elif type_ == '小红书8大爆款标题类型':
+        return red_book_types[random.choice(list(red_book_types.keys()))]()
+    elif type_ == '六大写作方法':
+        return writing_methods[random.choice(list(writing_methods.keys()))]()
+    elif type_ == '通用爆款标题模板库':
+        template = random.choice(template_library)
+        words = random.sample(['KET', '雅思', '减肥', '升职', '写作', '学习', '阅读', '口语'], 2)
+        return template.format(words[0], words[1])
+
+
+print(generate_title('基础爆款公式'))
+print(generate_title('情绪化万能句式'))
+print(generate_title('小红书8大爆款标题类型'))
+print(generate_title('六大写作方法'))
+print(generate_title('通用爆款标题模板库'))
